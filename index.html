@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math CUD Camp 2026 — 2 Days 1 Night!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- ============ NAVIGATION ============ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <i class="fas fa-campground"></i>
+                <span>Math CUD Camp 2026</span>
+            </a>
+            <div class="nav-links">
+                <a href="#home">หน้าแรก</a>
+                <a href="#rooms">เมนูอาหาร</a>
+                <a href="#booking">สมัครเลย</a>
+                <a href="#" id="admin-toggle" class="admin-link">
+                    <i class="fas fa-lock"></i> แอดมิน
+                </a>
+            </div>
+            <button class="nav-mobile-toggle" id="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ============ HERO BANNER ============ -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="hero-overlay"></div>
+            <div class="floating-shapes">
+                <div class="shape shape-1">∑</div>
+                <div class="shape shape-2">π</div>
+                <div class="shape shape-3">∞</div>
+                <div class="shape shape-4">√</div>
+                <div class="shape shape-5">∫</div>
+                <div class="shape shape-6">Δ</div>
+                <div class="shape shape-7">θ</div>
+                <div class="shape shape-8">λ</div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">🏕️ 2 Days 1 Night!</div>
+            <h1 class="hero-title">
+                Math CUD Camp<br>
+                <span class="hero-year">2026</span>
+            </h1>
+            <p class="hero-subtitle">ค่ายคณิตศาสตร์สุดสนุก อบอุ่นเหมือนอยู่บ้าน<br>มาเรียนรู้ เล่น และเติบโตไปด้วยกัน!</p>
+            <div class="hero-price-badge">💰 ค่าลงทะเบียน <strong>1,000 บาท</strong>/คน (รวมอาหาร 3 มื้อ + เสื้อค่าย)</div>
+            <a href="#booking" class="hero-cta">
+                <i class="fas fa-pen-to-square"></i> สมัครเข้าค่ายเลย
+            </a>
+            <div class="hero-slots" id="slots-badge">กำลังโหลด...</div>
+        </div>
+
+        <!-- ============ FLOATING INFO BAR ============ -->
+        <div class="search-bar-wrapper">
+            <div class="search-bar">
+                <div class="search-field">
+                    <i class="fas fa-campground search-icon"></i>
+                    <div class="search-field-content">
+                        <label>กิจกรรม</label>
+                        <span class="search-input-text">ค่ายเลข 2 วัน 1 คืน</span>
+                    </div>
+                </div>
+                <div class="search-divider"></div>
+                <div class="search-field">
+                    <i class="fas fa-coins search-icon"></i>
+                    <div class="search-field-content">
+                        <label>ค่าลงทะเบียน</label>
+                        <span class="search-input-text">1,000 บาท/คน</span>
+                    </div>
+                </div>
+                <div class="search-divider"></div>
+                <div class="search-field">
+                    <i class="fas fa-utensils search-icon"></i>
+                    <div class="search-field-content">
+                        <label>รวมอาหาร</label>
+                        <span class="search-input-text">3 มื้อ (ฟรี!)</span>
+                    </div>
+                </div>
+                <button class="search-btn" id="search-btn">
+                    <i class="fas fa-pen-to-square"></i>
+                    <span>สมัครเลย</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOD TYPES ============ -->
+    <section class="rooms-section" id="rooms">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">🍽️ เมนูอาหาร</span>
+                <h2 class="section-title">เลือกประเภทอาหารที่อยากทาน</h2>
+                <p class="section-desc">อาหารอร่อย หลากหลาย เลือกได้ตามใจชอบ</p>
+            </div>
+            <div class="rooms-grid" id="rooms-grid">
+                <!-- Food items will be rendered by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ BOOKING / CHECKOUT (One-Page) ============ -->
+    <section class="booking-section" id="booking">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">📋 ลงทะเบียนค่าย</span>
+                <h2 class="section-title">สมัครง่าย ไม่ต้องสมัครสมาชิก</h2>
+                <p class="section-desc">กรอกข้อมูล → เลือกอาหาร 3 มื้อ → ชำระค่าลงทะเบียน 1,000 บาท → เสร็จ!</p>
+            </div>
+
+            <div class="checkout-wrapper" id="checkout-wrapper">
+                <!-- Step 1: Guest Info -->
+                <div class="checkout-step active" id="step-1">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <h3>ข้อมูลผู้สมัคร</h3>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> ชื่อ-นามสกุล</label>
+                            <input type="text" id="guest-name" placeholder="กรอกชื่อ-นามสกุล" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> อีเมล</label>
+                            <input type="email" id="guest-email" placeholder="example@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-phone"></i> เบอร์โทร</label>
+                            <input type="tel" id="guest-phone" placeholder="0xx-xxx-xxxx" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-shirt"></i> ไซส์เสื้อ</label>
+                            <div class="size-selector" id="size-selector">
+                                <button class="size-btn" data-size="S">S</button>
+                                <button class="size-btn" data-size="M">M</button>
+                                <button class="size-btn" data-size="L">L</button>
+                                <button class="size-btn" data-size="XL">XL</button>
+                                <button class="size-btn" data-size="XXL">XXL</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-next" id="btn-to-step2">
+                        ถัดไป <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Step 2: Food Selection -->
+                <div class="checkout-step" id="step-2">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <h3>เลือกอาหาร 3 มื้อ (ฟรี!)</h3>
+                    </div>
+                    <div class="available-rooms" id="available-rooms">
+                        <!-- Rendered by JS -->
+                    </div>
+                    <div class="step-nav">
+                        <button class="btn-back" id="btn-back-1">
+                            <i class="fas fa-arrow-left"></i> ย้อนกลับ
+                        </button>
+                        <button class="btn-next" id="btn-to-step3">
+                            ถัดไป <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Payment -->
+                <div class="checkout-step" id="step-3">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <h3>ชำระเงิน</h3>
+                    </div>
+                    <div class="payment-layout">
+                        <div class="order-summary" id="order-summary">
+                            <!-- Rendered by JS -->
+                        </div>
+                        <div class="payment-info">
+                            <div class="payment-qr" id="payment-qr">
+                                <h4><i class="fas fa-qrcode"></i> สแกนจ่ายที่นี่</h4>
+                                <div class="qr-placeholder" id="qr-display">
+                                    <i class="fas fa-qrcode"></i>
+                                    <p>QR Code จะแสดงเมื่อแอดมินตั้งค่า</p>
+                                </div>
+                                <p class="account-info" id="account-info">เลขบัญชี: รอแอดมินตั้งค่า</p>
+                            </div>
+                            <div class="slip-upload">
+                                <h4><i class="fas fa-cloud-arrow-up"></i> อัปโหลดสลิป</h4>
+                                <div class="upload-area" id="upload-area">
+                                    <i class="fas fa-image"></i>
+                                    <p>ลากไฟล์มาวาง หรือคลิกเพื่อเลือก</p>
+                                    <input type="file" id="slip-input" accept="image/*" hidden>
+                                </div>
+                                <div class="slip-preview" id="slip-preview" style="display:none;">
+                                    <img id="slip-img" alt="Slip preview">
+                                    <button class="remove-slip" id="remove-slip">
+                                        <i class="fas fa-xmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-nav">
+                        <button class="btn-back" id="btn-back-2">
+                            <i class="fas fa-arrow-left"></i> ย้อนกลับ
+                        </button>
+                        <button class="btn-confirm" id="btn-confirm">
+                            <i class="fas fa-check-circle"></i> ยืนยันการลงทะเบียน
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Confirmation / Digital Receipt -->
+                <div class="checkout-step" id="step-4">
+                    <div class="receipt-card" id="receipt-card">
+                        <div class="receipt-header">
+                            <i class="fas fa-circle-check receipt-icon"></i>
+                            <h3>ลงทะเบียนสำเร็จ!</h3>
+                            <p>รอแอดมินยืนยันสลิปภายใน 24 ชม.</p>
+                        </div>
+                        <div class="receipt-body" id="receipt-body">
+                            <!-- Rendered by JS -->
+                        </div>
+                        <div class="receipt-qr" id="receipt-qr">
+                            <!-- QR Code rendered by JS -->
+                        </div>
+                        <button class="btn-print" onclick="window.print()">
+                            <i class="fas fa-print"></i> พิมพ์ใบยืนยัน
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-bar-wrapper" id="progress-bar">
+                <div class="progress-step active" data-step="1">
+                    <div class="progress-dot">1</div>
+                    <span>ข้อมูล</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="2">
+                    <div class="progress-dot">2</div>
+                    <span>อาหาร</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="3">
+                    <div class="progress-dot">3</div>
+                    <span>ชำระเงิน</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="4">
+                    <div class="progress-dot">4</div>
+                    <span>สำเร็จ</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3><i class="fas fa-campground"></i> Math CUD Camp 2026</h3>
+                    <p>ค่ายคณิตศาสตร์สุดสนุก 2 วัน 1 คืน<br>อบอุ่นเหมือนอยู่บ้าน 🏠</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#home">หน้าแรก</a>
+                    <a href="#rooms">เมนูอาหาร</a>
+                    <a href="#booking">สมัครเลย</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Math CUD Camp. Made with 💖</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ ADMIN PANEL (Hidden by default) ============ -->
+    <div class="admin-overlay" id="admin-overlay">
+        <div class="admin-panel" id="admin-panel">
+            <div class="admin-header">
+                <h2><i class="fas fa-shield-halved"></i> Admin Dashboard</h2>
+                <button class="admin-close" id="admin-close">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Admin Login -->
+            <div class="admin-login" id="admin-login">
+                <div class="login-card">
+                    <i class="fas fa-lock login-icon"></i>
+                    <h3>เข้าสู่ระบบแอดมิน</h3>
+                    <div class="form-group">
+                        <input type="password" id="admin-password" placeholder="รหัสผ่าน">
+                    </div>
+                    <button class="btn-login" id="btn-login">เข้าสู่ระบบ</button>
+                    <p class="login-hint">รหัสเริ่มต้น: admin1234</p>
+                </div>
+            </div>
+
+            <!-- Admin Dashboard Content -->
+            <div class="admin-content" id="admin-content" style="display:none;">
+                <!-- Admin Tabs -->
+                <div class="admin-tabs">
+                    <button class="admin-tab active" data-tab="bookings">
+                        <i class="fas fa-list-check"></i> รายการลงทะเบียน
+                    </button>
+                    <button class="admin-tab" data-tab="inventory">
+                        <i class="fas fa-bowl-food"></i> สรุปอาหาร
+                    </button>
+                    <button class="admin-tab" data-tab="settings">
+                        <i class="fas fa-gear"></i> ตั้งค่า
+                    </button>
+                </div>
+
+                <!-- Bookings Tab -->
+                <div class="admin-tab-content active" id="tab-bookings">
+                    <div class="admin-stats" id="admin-stats">
+                        <!-- Stats rendered by JS -->
+                    </div>
+                    <div class="bookings-list" id="bookings-list">
+                        <!-- Bookings rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Inventory Tab -->
+                <div class="admin-tab-content" id="tab-inventory">
+                    <div class="inventory-grid" id="inventory-grid">
+                        <!-- Inventory rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div class="admin-tab-content" id="tab-settings">
+                    <div class="settings-card">
+                        <h3><i class="fas fa-building-columns"></i> ข้อมูลบัญชีรับเงิน</h3>
+                        <div class="form-group">
+                            <label>ชื่อบัญชี</label>
+                            <input type="text" id="setting-account-name" placeholder="ชื่อบัญชี">
+                        </div>
+                        <div class="form-group">
+                            <label>เลขที่บัญชี</label>
+                            <input type="text" id="setting-account-number" placeholder="xxx-x-xxxxx-x">
+                        </div>
+                        <div class="form-group">
+                            <label>ธนาคาร</label>
+                            <input type="text" id="setting-bank" placeholder="ชื่อธนาคาร">
+                        </div>
+                        <div class="form-group">
+                            <label>จำนวนที่นั่งสูงสุด</label>
+                            <input type="number" id="setting-max-registrations" placeholder="100" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>QR Code สำหรับรับเงิน</label>
+                            <div class="upload-area" id="qr-upload-area">
+                                <i class="fas fa-qrcode"></i>
+                                <p>อัปโหลด QR Code</p>
+                                <input type="file" id="qr-input" accept="image/*" hidden>
+                            </div>
+                            <div class="slip-preview" id="qr-preview" style="display:none;">
+                                <img id="qr-img" alt="QR preview">
+                                <button class="remove-slip" id="remove-qr">
+                                    <i class="fas fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button class="btn-confirm" id="btn-save-settings">
+                            <i class="fas fa-floppy-disk"></i> บันทึกการตั้งค่า
+                        </button>
+                    </div>
+                    <div class="settings-card">
+                        <h3><i class="fas fa-key"></i> เปลี่ยนรหัสผ่าน</h3>
+                        <div class="form-group">
+                            <label>รหัสผ่านใหม่</label>
+                            <input type="password" id="setting-new-password" placeholder="รหัสผ่านใหม่">
+                        </div>
+                        <button class="btn-confirm" id="btn-change-password">
+                            <i class="fas fa-key"></i> เปลี่ยนรหัสผ่าน
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ MOBILE NAV ============ -->
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="#home" class="mobile-nav-link"><i class="fas fa-house"></i> หน้าแรก</a>
+        <a href="#rooms" class="mobile-nav-link"><i class="fas fa-utensils"></i> อาหาร</a>
+        <a href="#booking" class="mobile-nav-link"><i class="fas fa-pen-to-square"></i> สมัคร</a>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
